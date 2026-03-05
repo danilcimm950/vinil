@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Оформление заказа</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .user-info {
+            background: #ecf0f1;
+            padding: 12px 30px;
+            text-align: right;
+            border-bottom: 1px solid #bdc3c7;
+        }
+        .user-info strong {
+            color: #27ae60;
+        }
+        nav {
+            background: #34495e;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-weight: bold;
+        }
+        main {
+            padding: 40px;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .order-summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.5em;
+            text-align: right;
+        }
+        form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        td {
+            padding: 10px;
+        }
+        td:first-child {
+            width: 200px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+        }
+        .success-message {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📦 Оформление заказа</h1>
+        </header>
+
+        <div class="user-info">
+            <span>👤 Вы вошли как: <strong>Данил </strong> | <a href="#">Выйти</a></span>
+        </div>
+        
+        <nav>
+            <a href="index.html">🏠 Главная</a>
+            <a href="catalog.html">📀 Каталог</a>
+            <a href="cart.html">🛒 Корзина</a>
+            <a href="checkout.html">📦 Оформить заказ</a>
+        </nav>
+
+        <main>
+            <h2>Данные для доставки</h2>
+            <div id="order-summary" class="order-summary">💰 Сумма: 0 ₽</div>
+            
+            <form id="order-form" onsubmit="submitOrder(event)">
+                <table>
+                    <tr><td>ФИО:</td><td><input type="text" id="fio" required></td></tr>
+                    <tr><td>Адрес:</td><td><input type="text" id="address" required></td></tr>
+                    <tr><td>Телефон:</td><td><input type="tel" id="phone" required></td></tr>
+                    <tr><td>Email:</td><td><input type="email" id="email" required></td></tr>
+                </table>
+                <button type="submit">✅ Подтвердить заказ</button>
+            </form>
+            
+            <div id="order-message"></div>
+        </main>
+
+    </div>
+
+    <script>
+        function displayOrderSummary() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let total = 0;
+            cart.forEach(item => total += item.price * item.quantity);
+            document.getElementById('order-summary').innerHTML = `💰 Сумма: ${total} ₽`;
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+            const cart = JSON.parse(localStorage.getItem('cart'));
+            if (!cart || cart.length === 0) {
+                document.getElementById('order-message').innerHTML = '<div style="color:red;">❌ Корзина пуста</div>';
+                return;
+            }
+
+            const fio = document.getElementById('fio').value;
+            const address = document.getElementById('address').value;
+            
+            document.getElementById('order-message').innerHTML = `
+                <div class="success-message">
+                    <h2>✅ ЗАКАЗ ОФОРМЛЕН!</h2>
+                    <p>Спасибо, ${fio}!</p>
+                    <p>Адрес доставки: ${address}</p>
+                    <p>📞 Скоро с вами свяжется оператор</p>
+                </div>
+            `;
+            localStorage.removeItem('cart');
+            displayOrderSummary();
+        }
+        displayOrderSummary();
+    </script>
+</body>
+</html>

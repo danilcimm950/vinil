@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Карточка товара</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .user-info {
+            background: #ecf0f1;
+            padding: 12px 30px;
+            text-align: right;
+            border-bottom: 1px solid #bdc3c7;
+        }
+        .user-info strong {
+            color: #27ae60;
+        }
+        nav {
+            background: #34495e;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-weight: bold;
+        }
+        main {
+            padding: 40px;
+        }
+        .product-detail {
+            display: flex;
+            gap: 40px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            flex-wrap: wrap;
+        }
+        .product-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        .product-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            border: 3px solid #3498db;
+        }
+        .product-info {
+            flex: 2;
+            min-width: 300px;
+        }
+        .product-info h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .product-info p {
+            margin: 15px 0;
+            font-size: 1.2em;
+        }
+        .product-info strong {
+            color: #2c3e50;
+            width: 150px;
+            display: inline-block;
+        }
+        .price {
+            font-size: 2.5em;
+            color: #27ae60;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.3em;
+            margin: 20px 0;
+        }
+        .back-link {
+            color: #3498db;
+            text-decoration: none;
+            font-size: 1.2em;
+        }
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💿 Информация о пластинке</h1>
+        </header>
+
+        <div class="user-info">
+            <span>👤 Вы вошли как: <strong>Данил </strong> | <a href="#">Выйти</a></span>
+        </div>
+        
+        <nav>
+            <a href="index.html">🏠 Главная</a>
+            <a href="catalog.html">📀 Каталог</a>
+            <a href="cart.html">🛒 Корзина</a>
+            <a href="checkout.html">📦 Оформить заказ</a>
+        </nav>
+
+        <main>
+            <div id="product-container"></div>
+        </main>
+
+    </div>
+
+    <script>
+        const products = {
+            1: { 
+                name: "Pink Floyd - The Dark Side of the Moon", 
+                price: 3500, 
+                year: 1973, 
+                genre: "Прогрессивный рок", 
+                description: "Легендарный альбом с культовой обложкой-призмой. Ремастеринг 2016 года, 180-граммовый винил.", 
+                image: "https://upload.wikimedia.org/wikipedia/en/3/3b/Dark_Side_of_the_Moon.png" 
+            },
+            2: { 
+                name: "Nirvana - Nevermind", 
+                price: 3200, 
+                year: 1991, 
+                genre: "Гранж", 
+                description: "Альбом с культовой обложкой (младенец под водой). Хит 'Smells Like Teen Spirit'.", 
+                image: "https://upload.wikimedia.org/wikipedia/en/b/b7/NirvanaNevermindalbumcover.jpg" 
+            },
+            3: { 
+                name: "Queen - Greatest Hits", 
+                price: 2900, 
+                year: 1981, 
+                genre: "Рок", 
+                description: "Сборник лучших хитов Queen. Обложка с логотипом группы на черном фоне.", 
+                image: "https://upload.wikimedia.org/wikipedia/ru/thumb/0/02/Queen_Greatest_Hits.png/330px-Queen_Greatest_Hits.png" 
+            },
+            4: { 
+                name: "The Beatles - Abbey Road", 
+                price: 3800, 
+                year: 1969, 
+                genre: "Рок", 
+                description: "Знаменитая обложка с переходом. Последний записанный альбом The Beatles.", 
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/The_Beatles_Abbey_Road_album_cover.jpg/960px-The_Beatles_Abbey_Road_album_cover.jpg" 
+            },
+            5: { 
+                name: "Michael Jackson - Thriller", 
+                price: 3400, 
+                year: 1982, 
+                genre: "Поп", 
+                description: "Самый продаваемый альбом всех времен. Обложка с Майклом в белом костюме.", 
+                image: "https://upload.wikimedia.org/wikipedia/en/thumb/5/55/Michael_Jackson_-_Thriller.png/250px-Michael_Jackson_-_Thriller.png" 
+            },
+            6: { 
+                name: "AC/DC - Back in Black", 
+                price: 3300, 
+                year: 1980, 
+                genre: "Хард-рок", 
+                description: "Один из лучших рок-альбомов. Минималистичная черная обложка в память о Боне Скотте.", 
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/ACDC_Back_in_Black.png/960px-ACDC_Back_in_Black.png" 
+            },
+            7: { 
+                name: "Led Zeppelin - IV", 
+                price: 3600, 
+                year: 1971, 
+                genre: "Рок", 
+                description: "Содержит 'Stairway to Heaven'. Обложка со стариком с хворостом.", 
+                image: "https://upload.wikimedia.org/wikipedia/ru/c/c7/Led_zeppelin_IV_front.jpg" 
+            },
+            8: { 
+                name: "Metallica - Master of Puppets", 
+                price: 3100, 
+                year: 1986, 
+                genre: "Метал", 
+                description: "Классика трэш-метала. Обложка с военным кладбищем и куклами.", 
+                image: "https://upload.wikimedia.org/wikipedia/ru/a/a4/%D0%9E%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0_%D1%82%D1%80%D0%B5%D1%82%D1%8C%D0%B5%D0%B3%D0%BE_%D1%81%D1%82%D1%83%D0%B4%D0%B8%D0%B9%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B0%D0%BB%D1%8C%D0%B1%D0%BE%D0%BC%D0%B0_Metallica.jpg" 
+            },
+            9: { 
+                name: "David Bowie - Ziggy Stardust", 
+                price: 3700, 
+                year: 1972, 
+                genre: "Глэм-рок", 
+                description: "Концептуальный альбом. Обложка с Боуи в образе Ziggy на улице.", 
+                image: "https://upload.wikimedia.org/wikipedia/ru/5/55/Ziggy_Stardust_cover.jpg" 
+            },
+            10: { 
+                name: "Radiohead - OK Computer", 
+                price: 3500, 
+                year: 1997, 
+                genre: "Альтернатива", 
+                description: "Альбом, изменивший рок. Обложка с дорогой и размытыми фигурами.", 
+                image: "https://upload.wikimedia.org/wikipedia/en/b/ba/Radioheadokcomputer.png" 
+            }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+        const container = document.getElementById('product-container');
+
+        if (id && products[id]) {
+            const p = products[id];
+            container.innerHTML = `
+                <div class="product-detail">
+                    <div class="product-image">
+                        <img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/400x400/3498db/ffffff?text=${p.name.split(' ')[0]}+Cover'">
+                    </div>
+                    <div class="product-info">
+                        <h2>${p.name}</h2>
+                        <p><strong>💰 Цена:</strong> <span class="price">${p.price} ₽</span></p>
+                        <p><strong>📅 Год:</strong> ${p.year}</p>
+                        <p><strong>🎵 Жанр:</strong> ${p.genre}</p>
+                        <p><strong>📝 Описание:</strong> ${p.description}</p>
+                        <button onclick="addToCart(${id}, '${p.name}', ${p.price})">➕ Добавить в корзину</button>
+                        <br><a href="catalog.html" class="back-link">← Назад</a>
+                    </div>
+                </div>
+            `;
+        } else {
+            container.innerHTML = '<p>Товар не найден</p>';
+        }
+
+        function addToCart(id, name, price) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let existing = cart.find(item => item.id === id);
+            if (existing) existing.quantity += 1;
+            else cart.push({ id, name, price, quantity: 1 });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`✅ "${name}" добавлен!`);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог винила</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .user-info {
+            background: #ecf0f1;
+            padding: 12px 30px;
+            text-align: right;
+            border-bottom: 1px solid #bdc3c7;
+            font-size: 1.1em;
+        }
+
+        .user-info strong {
+            color: #27ae60;
+        }
+
+        .user-info a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        nav {
+            background: #34495e;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 5px;
+            transition: background 0.3s;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        nav a:hover {
+            background: #2c3e50;
+        }
+
+        main {
+            padding: 40px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+            text-align: left;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: #3498db;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-info h3 {
+            color: #2c3e50;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            min-height: 60px;
+            line-height: 1.4;
+        }
+
+        .product-info h3 a {
+            color: #2c3e50;
+            text-decoration: none;
+        }
+
+        .product-info h3 a:hover {
+            color: #3498db;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        .price {
+            font-size: 1.8em;
+            color: #27ae60;
+            font-weight: bold;
+            margin: 15px 0 10px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: auto;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 1em;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📀 Каталог пластинок</h1>
+        </header>
+        
+        <div class="user-info">
+            <span>👤 Вы вошли как: <strong>Данил </strong> | <a href="#">Выйти</a></span>
+        </div>
+
+        <nav>
+            <a href="index.html">🏠 Главная</a>
+            <a href="catalog.html">📀 Каталог</a>
+            <a href="cart.html">🛒 Корзина</a>
+            <a href="checkout.html">📦 Оформить заказ</a>
+        </nav>
+
+        <main>
+            <h2>Все пластинки (10 шт)</h2>
+            <div class="catalog-grid" id="catalog-container"></div>
+        </main>
+
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Pink Floyd - The Dark Side of the Moon", price: 3500, year: 1973, genre: "Рок" },
+            { id: 2, name: "Nirvana - Nevermind", price: 3200, year: 1991, genre: "Гранж" },
+            { id: 3, name: "Queen - Greatest Hits", price: 2900, year: 1981, genre: "Рок" },
+            { id: 4, name: "The Beatles - Abbey Road", price: 3800, year: 1969, genre: "Рок" },
+            { id: 5, name: "Michael Jackson - Thriller", price: 3400, year: 1982, genre: "Поп" },
+            { id: 6, name: "AC/DC - Back in Black", price: 3300, year: 1980, genre: "Хард-рок" },
+            { id: 7, name: "Led Zeppelin - IV", price: 3600, year: 1971, genre: "Рок" },
+            { id: 8, name: "Metallica - Master of Puppets", price: 3100, year: 1986, genre: "Метал" },
+            { id: 9, name: "David Bowie - Ziggy Stardust", price: 3700, year: 1972, genre: "Глэм-рок" },
+            { id: 10, name: "Radiohead - OK Computer", price: 3500, year: 1997, genre: "Альтернатива" }
+        ];
+
+        const container = document.getElementById('catalog-container');
+        container.innerHTML = products.map(product => `
+            <div class="product-card">
+                <img src="images/${product.id}.jpg" alt="${product.name}" class="product-image">
+                <div class="product-info">
+                    <h3><a href="product.html?id=${product.id}">${product.name}</a></h3>
+                    <div>
+                        <span class="badge">${product.genre}</span>
+                        <span class="badge">${product.year}</span>
+                    </div>
+                    <div class="price">${product.price} ₽</div>
+                    <button onclick="addToCart(${product.id}, '${product.name}', ${product.price})">➕ Добавить</button>
+                </div>
+            </div>
+        `).join('');
+
+        function addToCart(id, name, price) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let existing = cart.find(item => item.id === id);
+            if (existing) existing.quantity += 1;
+            else cart.push({ id, name, price, quantity: 1 });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`✅ "${name}" добавлен!`);
+        }
+    </script>
+</body>
+</html>

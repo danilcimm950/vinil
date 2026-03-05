@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .user-info {
+            background: #ecf0f1;
+            padding: 12px 30px;
+            text-align: right;
+            border-bottom: 1px solid #bdc3c7;
+        }
+        .user-info strong {
+            color: #27ae60;
+        }
+        nav {
+            background: #34495e;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            background: #2c3e50;
+        }
+        main {
+            padding: 40px;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background: #34495e;
+            color: white;
+            padding: 15px;
+        }
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-total {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.5em;
+            text-align: right;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .checkout-link {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 Ваша корзина</h1>
+        </header>
+
+        <div class="user-info">
+            <span>👤 Вы вошли как: <strong>Данил </strong> | <a href="#">Выйти</a></span>
+        </div>
+        
+        <nav>
+            <a href="index.html">🏠 Главная</a>
+            <a href="catalog.html">📀 Каталог</a>
+            <a href="cart.html">🛒 Корзина</a>
+            <a href="checkout.html">📦 Оформить заказ</a>
+        </nav>
+
+        <main>
+            <h2>Содержимое корзины:</h2>
+            <div id="cart-items"></div>
+            <div id="cart-total" class="cart-total"></div>
+            <div style="text-align: center;">
+                <button onclick="clearCart()">🗑️ Очистить</button>
+                <a href="checkout.html" class="checkout-link">💳 Оформить заказ</a>
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        function displayCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartDiv = document.getElementById('cart-items');
+            const totalDiv = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                cartDiv.innerHTML = '<p>Корзина пуста</p>';
+                totalDiv.innerHTML = '';
+                return;
+            }
+
+            let html = '<table><tr><th>Товар</th><th>Цена</th><th>Кол-во</th><th>Сумма</th></tr>';
+            let totalSum = 0;
+            cart.forEach(item => {
+                totalSum += item.price * item.quantity;
+                html += `<tr><td>${item.name}</td><td>${item.price} ₽</td><td>${item.quantity}</td><td>${item.price * item.quantity} ₽</td></tr>`;
+            });
+            html += '</table>';
+            cartDiv.innerHTML = html;
+            totalDiv.innerHTML = `💰 Итого: ${totalSum} ₽`;
+        }
+
+        function clearCart() {
+            if (confirm('Очистить корзину?')) {
+                localStorage.removeItem('cart');
+                displayCart();
+            }
+        }
+        displayCart();
+    </script>
+</body>
+</html>
